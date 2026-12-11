@@ -1,8 +1,8 @@
 # 🇺🇸 | Free API for AI
 
 #### CHANGELOG (Ver. 1.1)
-*• Added new endpoint for update models*
-*• An auto-update models on script start*
+**• Added new endpoint for update models**
+**• An auto-update models on script start**
 
 *There are dozens of paid AI models available in this repository!*
 
