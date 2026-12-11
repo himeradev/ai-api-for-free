@@ -1,5 +1,8 @@
 # 🇺🇸 | Free API for AI
 
+#### CHANGELOG (Ver. 1.1)
+*• Added new endpoint for update models*
+*• An auto-update models on script start*
 
 *There are dozens of paid AI models available in this repository!*
 
@@ -17,6 +20,8 @@ pip install -r requirements.txt
 > GET /v1/models - get json response with models list.
 
 > POST /v1/chat/completions - endpoint for OpenAI SDK.
+
+> GET /v1/update_models - update models statuses, get new alive models.
 
 ## Examples:
 

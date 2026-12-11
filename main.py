@@ -7,9 +7,24 @@ from llmf import LLMF
 llm = LLMF()
 app = FastAPI()
 
+async def update_models():
+	print("Checking model statuses...")
+	try:
+		await llmf.models.check()
+		return True
+	except:
+		return False
+	
+@app.get("v1/update_models")
+async def update():
+	result = await update_models()
+	
+	return {
+		"status": True
+	}
+
 @app.get("/v1/models")
-async def list_models():
-    await run_in_threadpool(llmf.models.check)
+async def list_models():  
     return {
         "object": "list",
         "data": [
@@ -93,4 +108,5 @@ async def openai_chat(request: Request):
     }
 		
 if __name__ == "__main__":
-	uvicorn.run("main:app",  host="0.0.0.0", port=1111)
+    asyncio.run(update_models())
+    uvicorn.run("main:app", host="0.0.0.0", port=1111)
